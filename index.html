@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Игра для тебя 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .game {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 700px;
+      width: 95%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      font-size: 18px;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+    button {
+      width: 100%;
+      margin: 6px 0;
+      padding: 10px;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #ff6f91;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff4f7a;
+    }
+    .score {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game">
+  <h1>💖 Набери максимум баллов 💖</h1>
+  <div id="content"></div>
+  <div class="score" id="score"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Мой любимый цвет",
+    answers: [
+      {text: "Красный", points:70},
+      {text: "Зелёный", points:90},
+      {text: "Бежевый", points:100},
+      {text: "Синий", points:80},
+      {text: "Чёрный", points:50},
+      {text: "Жёлтый", points:10},
+    ]
+  },
+  {
+    text: "Моя любимая еда",
+    answers: [
+      {text: "Пельмени", points:70},
+      {text: "Стейк", points:100},
+      {text: "Мак", points:50},
+      {text: "Суши", points:90},
+      {text: "Рамен", points:10},
+      {text: "KFC", points:80},
+    ]
+  },
+  {
+    text: "Марка автомобиля",
+    answers: [
+      {text:"Lamborghini", points:10},
+      {text:"BMW", points:100},
+      {text:"Ferrari", points:80},
+      {text:"Mercedes", points:50},
+      {text:"Toyota", points:70},
+      {text:"Audi", points:90},
+    ]
+  },
+  {
+    text: "Мой язык любви",
+    answers: [
+      {text:"Слова", points:100},
+      {text:"Акты служения", points:50},
+      {text:"Прикосновения", points:80},
+      {text:"Качественное времяпровождение", points:90},
+      {text:"Подарки", points:70},
+      {text:"Мне сложно это определить", points:10},
+    ]
+  },
+  {
+    text: "Что я выбрал бы из обязанностей по дому",
+    answers: [
+      {text:"Готовка", points:100},
+      {text:"Мытьё посуды", points:70},
+      {text:"Стирка", points:50},
+      {text:"Уборка", points:80},
+      {text:"Вынос мусора", points:90},
+      {text:"Развешивать вещи после стирки", points:10},
+    ]
+  },
+  {
+    text:"Куда я поехал бы отдыхать",
+    answers:[
+      {text:"Домик в лесу", points:80},
+      {text:"Горнолыжка", points:100},
+      {text:"Сидеть дома", points:50},
+      {text:"Поход в горы", points:70},
+      {text:"Море", points:90},
+      {text:"Съездить к родителям", points:10},
+    ]
+  },
+  {
+    text:"Мой любимый алкоголь",
+    answers:[
+      {text:"Виски", points:90},
+      {text:"Вино", points:100},
+      {text:"Ликёр", points:80},
+      {text:"Коньяк", points:70},
+      {text:"Водка", points:10},
+      {text:"Пиво", points:50},
+    ]
+  },
+  {
+    text:"Моё хобби",
+    answers:[
+      {text:"Чтение", points:70},
+      {text:"Волейбол", points:100},
+      {text:"Рисование", points:80},
+      {text:"Футбол", points:10},
+      {text:"Теннис", points:90},
+      {text:"Плавание", points:50},
+    ]
+  },
+  {
+    text:"Что мне нужно, если я устал",
+    answers:[
+      {text:"Побыть одному", points:70},
+      {text:"Посмотреть сериал", points:80},
+      {text:"Поспать", points:10},
+      {text:"Заняться хобби", points:50},
+      {text:"Просто обнять тебя", points:100},
+      {text:"Покататься по ночному городу", points:90},
+    ]
+  },
+  {
+    text:"Моя мечта",
+    answers:[
+      {text:"Путешествие на парусной яхте", points:80},
+      {text:"Мотоцикл", points:70},
+      {text:"Огромный дом и семья", points:90},
+      {text:"Машина", points:50},
+      {text:"Много денег", points:10},
+      {text:"Чтобы Валерия приехала", points:100},
+    ]
+  },
+  {
+    text:"Как я вижу своё будущее",
+    answers:[
+      {text:"Пассивный доход и любимый человек рядом", points:100},
+      {text:"Постоянные путешествия", points:90},
+      {text:"Мне всё равно, как оно будет", points:10},
+      {text:"Работа – дом – работа", points:50},
+      {text:"Одинокая жизнь с кучей адреналина", points:70},
+      {text:"Посвятить себя карьере", points:80},
+    ]
+  },
+  {
+    text:"Моя любимая порода собак",
+    answers:[
+      {text:"Золотистый ретривер", points:100},
+      {text:"Бульдог", points:10},
+      {text:"Бордер-колли", points:90},
+      {text:"Немецкая овчарка", points:80},
+      {text:"Спаниель", points:70},
+      {text:"Такса", points:50},
+    ]
+  },
+  {
+    text:"Что я чувствую к тебе",
+    answers:[
+      {text:"Ты лучшее, что случилось в моей жизни", points:100},
+      {text:"Люблю тебя", points:90},
+      {text:"Влюблённость", points:80},
+      {text:"Привязанность", points:70},
+      {text:"Чувство долга", points:10},
+      {text:"Привычка", points:50},
+    ]
+  },
+  {
+    text:"Как я провожу идеальный выходной",
+    answers:[
+      {text:"Активный отдых", points:90},
+      {text:"Поездка", points:80},
+      {text:"Домашний день", points:70},
+      {text:"Время с тобой", points:100},
+      {text:"Встреча с друзьями", points:50},
+      {text:"Просто ничего не делать", points:10},
+    ]
+  },
+  {
+    text:"Что для меня важнее в отношениях",
+    answers:[
+      {text:"Доверие", points:100},
+      {text:"Эмоции", points:70},
+      {text:"Честность", points:90},
+      {text:"Комфорт", points:50},
+      {text:"Поддержка", points:80},
+      {text:"Привычка", points:10},
+    ]
+  },
+  {
+    text:"Как я принимаю важные решения",
+    answers:[
+      {text:"Сердцем", points:100},
+      {text:"Разумом", points:90},
+      {text:"Долго взвешиваю", points:70},
+      {text:"Спонтанно", points:50},
+      {text:"Откладываю", points:10},
+      {text:"Обсуждаю с близкими", points:80},
+    ]
+  },
+  {
+    text:"Что меня больше всего мотивирует",
+    answers:[
+      {text:"Любимый человек", points:100},
+      {text:"Цели и мечты", points:90},
+      {text:"Признание", points:70},
+      {text:"Деньги", points:80},
+      {text:"Соревнование", points:50},
+      {text:"Давление обстоятельств", points:10},
+    ]
+  },
+  {
+    text:"Как я реагирую на проблемы",
+    answers:[
+      {text:"Переживаю внутри", points:70},
+      {text:"Ищу решение", points:100},
+      {text:"Беру паузу", points:80},
+      {text:"Делаю вид, что их нет", points:10},
+      {text:"Говорю об этом", points:90},
+      {text:"Откладываю", points:50},
+    ]
+  },
+  {
+    text:"Что для меня значит дом",
+    answers:[
+      {text:"Место, где ты", points:100},
+      {text:"Спокойствие", points:80},
+      {text:"Крыша над головой", points:70},
+      {text:"Привычное место", points:50},
+      {text:"Уют", points:90},
+      {text:"Просто адрес", points:10},
+    ]
+  },
+  {
+    text:"Что для меня значит быть вместе",
+    answers:[
+      {text:"Делить быт", points:70},
+      {text:"Проходить через трудности вместе", points:90},
+      {text:"Просто встречаться", points:80},
+      {text:"Привычка", points:50},
+      {text:"Не знаю", points:10},
+      {text:"Выбирать друг друга каждый день", points:100},
+    ]
+  }
+];
+
+let current = 0;
+let totalScore = 0;
+
+const content = document.getElementById("content");
+const scoreEl = document.getElementById("score");
+
+function showQuestion() {
+  if(current >= questions.length){
+    finishGame();
+    return;
+  }
+  const q = questions[current];
+  content.innerHTML = `<div class="question">${q.text}</div>`;
+  q.answers.forEach(a=>{
+    const btn = document.createElement("button");
+    btn.textContent = a.text;
+    btn.onclick = ()=>{
+      totalScore += a.points;
+      current++;
+      showQuestion();
+    };
+    content.appendChild(btn);
+  });
+  scoreEl.textContent = `Баллы: ${totalScore}`;
+}
+
+function finishGame(){
+  let message = "";
+  if(totalScore >= 1800){
+    message = `🎉 ${totalScore} баллов! Ты знаешь меня идеально ❤️`;
+  } else if(totalScore >= 1200){
+    message = `💖 ${totalScore} баллов. Ты очень близка…`;
+  } else {
+    message = `😊 ${totalScore} баллов. Но для меня ты всё равно лучшая!`;
+  }
+  content.innerHTML = `<h2 style="text-align:center">${message}</h2>`;
+  scoreEl.textContent = "";
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
